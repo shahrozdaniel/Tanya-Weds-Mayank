@@ -1,0 +1,394 @@
+.invitation-root[hidden] {
+  display: none !important;
+}
+
+.invitation-root {
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.invitation-root.is-visible {
+  opacity: 1;
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.music-control {
+  z-index: 120;
+  border-color: hsl(95 20% 30%);
+  background-color: hsl(95 20% 30%);
+  color: hsl(45 40% 97%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+}
+
+.music-control .icon-muted {
+  display: block !important;
+}
+
+.music-control .icon-playing {
+  display: none !important;
+}
+
+.music-control.is-playing .icon-muted {
+  display: none !important;
+}
+
+.music-control.is-playing .icon-playing {
+  display: block !important;
+}
+
+.opening-cover {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  overflow: hidden;
+  background: #68765a;
+  transition: opacity 650ms ease;
+}
+
+.opening-cover[hidden] {
+  display: none;
+}
+
+.opening-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opening-cover button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.opening-cover.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening-screen {
+  height: 100vh;
+  height: 100svh;
+}
+
+.opening-screen video {
+  cursor: pointer;
+}
+
+.opening-copy>* {
+  opacity: 0;
+  transform: translateY(-28px);
+  transition: opacity 1000ms cubic-bezier(0.4, 0, 0.2, 1), transform 1000ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.opening-copy.is-visible>* {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.opening-copy.is-visible> :nth-child(2) {
+  transition-delay: 260ms;
+}
+
+.opening-copy.is-visible> :nth-child(3) {
+  transition-delay: 520ms;
+}
+
+.opening-copy.is-visible> :nth-child(4) {
+  transition-delay: 780ms;
+}
+
+.opening-copy.is-visible> :nth-child(5) {
+  transition-delay: 1040ms;
+}
+
+.opening-copy.is-visible> :nth-child(6) {
+  transition-delay: 1300ms;
+}
+
+.opening-text.scroll-cue {
+  opacity: 0;
+  transition: opacity 800ms ease 2000ms;
+}
+
+.opening-text.scroll-cue.is-visible {
+  opacity: 1;
+}
+
+.opening-screen h1 {
+  font-family: "Great Vibes", "Dancing Script", cursive;
+}
+
+/* The couple's names are the focus of the opening frame.  Keep this composition
+   proportional to a portrait invitation, matching the reference typography. */
+.opening-copy {
+  top: 0 !important;
+  padding: clamp(1.25rem, 6vw, 2.5rem) 1rem;
+}
+
+.opening-heart {
+  margin-bottom: clamp(0.6rem, 2.8vw, 1rem);
+}
+
+.opening-heart svg {
+  width: clamp(1.35rem, 5.4vw, 1.75rem);
+  height: clamp(1.35rem, 5.4vw, 1.75rem);
+}
+
+.opening-invocation {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: clamp(1.2rem, 4.9vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #454e33;
+}
+
+.opening-divider {
+  margin: clamp(1.6rem, 6.2vw, 2.5rem) 0 clamp(0.75rem, 2.6vw, 1.15rem);
+}
+
+.opening-divider .w-16 {
+  width: clamp(3.5rem, 15vw, 5.2rem);
+}
+
+.opening-divider svg {
+  width: clamp(0.5rem, 1.9vw, 0.65rem);
+  height: clamp(0.5rem, 1.9vw, 0.65rem);
+}
+
+.opening-name {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-size: 110px;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: #3f5032;
+  white-space: nowrap;
+}
+
+.opening-parentage {
+  display: block;
+  max-width: none;
+  margin: clamp(0.25rem, 1.2vw, 0.5rem) auto 0;
+  padding: 0 0.25rem;
+  font-family: "Lora", "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: clamp(0.78rem, 3.3vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: #3f5032;
+  text-shadow: 0 1px 6px rgba(60, 65, 48, 0.25);
+  white-space: nowrap;
+}
+
+.opening-ampersand {
+  margin: clamp(1.1rem, 4.8vw, 1.85rem) 0 clamp(0.8rem, 3.2vw, 1.25rem);
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.8rem, 13.5vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.8;
+  color: #585f44;
+}
+
+@media (max-width: 767px) {
+  .opening-screen {
+    align-items: flex-start;
+  }
+
+  .opening-copy {
+    top: 40px !important;
+    min-height: 66svh;
+    justify-content: center;
+    padding: clamp(0.75rem, 2.5svh, 1.5rem) 0.75rem 0;
+  }
+
+  .opening-heart {
+    margin-bottom: clamp(0.5rem, 2.2vw, 0.9rem);
+  }
+
+  .opening-heart svg {
+    width: clamp(1.3rem, 5.8vw, 1.75rem);
+    height: clamp(1.3rem, 5.8vw, 1.75rem);
+  }
+
+  .opening-invocation {
+    font-size: clamp(1.1rem, 5.2vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .opening-divider {
+    margin: clamp(1rem, 4.5vw, 1.75rem) 0 clamp(0.6rem, 2.8vw, 1.1rem);
+  }
+
+  .opening-divider .w-16 {
+    width: clamp(3.25rem, 14.5vw, 5.2rem);
+  }
+
+  .opening-name {
+    font-size: clamp(3.4rem, 19.5vw, 5.5rem);
+    line-height: 1.02;
+  }
+
+  .opening-parentage {
+    margin-top: clamp(0.15rem, 0.8vw, 0.4rem);
+    font-size: clamp(0.68rem, 3.2vw, 1.05rem);
+    line-height: 1.25;
+  }
+
+  .opening-ampersand {
+    margin: clamp(0.9rem, 4.5vw, 1.5rem) 0 clamp(0.65rem, 3vw, 1.1rem);
+    font-size: clamp(2.1rem, 10.5vw, 3.5rem);
+    line-height: 0.8;
+  }
+}
+
+@media (min-width: 768px) {
+  .opening-screen {
+    background-color: rgb(214, 197, 172) !important;
+  }
+
+  .opening-screen video {
+    object-fit: cover;
+  }
+
+  .opening-copy {
+    padding: clamp(0.75rem, 2.5vh, 2rem) 2.5rem clamp(3.5rem, 12vh, 7.5rem);
+  }
+
+  .opening-heart {
+    margin-bottom: clamp(0.25rem, 1vh, 0.7rem);
+  }
+
+  .opening-heart svg {
+    width: clamp(1.1rem, 2.6vh, 1.65rem);
+    height: clamp(1.1rem, 2.6vh, 1.65rem);
+  }
+
+  .opening-invocation {
+    font-size: clamp(1.1rem, min(2vw, 3.2vh), 1.75rem);
+  }
+
+  .opening-divider {
+    margin: clamp(0.5rem, 1.8vh, 1.35rem) 0 clamp(0.35rem, 1.2vh, 0.9rem);
+  }
+
+  .opening-name {
+    font-size: clamp(2.85rem, min(6.2vw, 9.5vh), 5.25rem);
+    line-height: 1.02;
+  }
+
+  .opening-parentage {
+    margin-top: clamp(0.1rem, 0.45vh, 0.35rem);
+    font-size: clamp(0.78rem, min(1.25vw, 2vh), 1.1rem);
+  }
+
+  .opening-ampersand {
+    margin: clamp(0.35rem, 1.4vh, 1rem) 0 clamp(0.25rem, 1.1vh, 0.75rem);
+    font-size: clamp(2rem, min(3.8vw, 6vh), 3.4rem);
+  }
+
+  .countdown-heading {
+    padding-top: 110px;
+  }
+}
+
+.scroll-cue {
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+.invitation-background {
+  position: relative;
+  isolation: isolate;
+  background-position: center top, center 140.489vw !important;
+  background-repeat: no-repeat, repeat-y !important;
+  background-size: 100%, 100% !important;
+}
+
+.invitation-background::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30vw;
+  background-image: url("assets/royal-grace-welcome-bg.jpg");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-ornament {
+  color: #6b7d55;
+}
+
+.count-box {
+  background-color: hsl(var(--primary) / 0.1);
+}
+
+@keyframes scroll-cue {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes opening-copy-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-root {
+    transition: none;
+  }
+
+  .opening-copy>* {
+    transform: none;
+    transition: opacity 600ms ease;
+  }
+
+  .opening-copy.is-visible>* {
+    opacity: 1;
+    transform: none;
+  }
+
+  .opening-text.scroll-cue {
+    transition: none;
+  }
+
+  .opening-text.scroll-cue.is-visible {
+    opacity: 1;
+  }
+
+  .scroll-cue {
+    animation: none;
+  }
+}
