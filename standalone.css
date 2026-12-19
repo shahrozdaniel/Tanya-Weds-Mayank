@@ -172,7 +172,7 @@
 .opening-name {
   margin: 0;
   font-family: "Great Vibes", cursive;
-  font-size: 110px;
+  font-size: 90px;
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: 0;
@@ -187,7 +187,7 @@
   padding: 0 0.25rem;
   font-family: "Lora", "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: clamp(0.78rem, 3.3vw, 1.15rem);
+  font-size: 2.0vh;
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: 0.005em;
@@ -240,13 +240,13 @@
   }
 
   .opening-name {
-    font-size: clamp(3.4rem, 19.5vw, 5.5rem);
+    font-size: clamp(2.8rem, 16vw, 4.5rem);
     line-height: 1.02;
   }
 
   .opening-parentage {
     margin-top: clamp(0.15rem, 0.8vw, 0.4rem);
-    font-size: clamp(0.68rem, 3.2vw, 1.05rem);
+    font-size: 2.0vh;
     line-height: 1.25;
   }
 
@@ -295,13 +295,13 @@
   }
 
   .opening-name {
-    font-size: clamp(2.6rem, min(5.4vw, 8.2vh), 4.75rem);
+    font-size: clamp(2.2rem, min(4.6vw, 6.8vh), 4rem);
     line-height: 1.06;
   }
 
   .opening-parentage {
     margin-top: clamp(0.2rem, 0.65vh, 0.5rem);
-    font-size: clamp(0.75rem, min(1.15vw, 1.85vh), 1.02rem);
+    font-size: 2.0vh;
   }
 
   .opening-ampersand {
