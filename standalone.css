@@ -81,6 +81,8 @@
 
 .opening-screen video {
   cursor: pointer;
+  object-fit: cover;
+  object-position: center;
 }
 
 .opening-copy>* {
@@ -258,46 +260,53 @@
 @media (min-width: 768px) {
   .opening-screen {
     background-color: rgb(214, 197, 172) !important;
+    align-items: flex-start;
   }
 
   .opening-screen video {
     object-fit: cover;
+    object-position: center;
   }
 
   .opening-copy {
-    padding: clamp(0.75rem, 2.5vh, 2rem) 2.5rem clamp(3.5rem, 12vh, 7.5rem);
+    position: absolute;
+    left: 40px;
+    top: 20px !important;
+    height: 58svh;
+    justify-content: center;
+    padding: clamp(1.5rem, 4.5vh, 3.5rem) 2.5rem clamp(0.5rem, 1.5vh, 1.25rem);
   }
 
   .opening-heart {
-    margin-bottom: clamp(0.25rem, 1vh, 0.7rem);
+    margin-bottom: clamp(0.3rem, 1vh, 0.75rem);
   }
 
   .opening-heart svg {
-    width: clamp(1.1rem, 2.6vh, 1.65rem);
-    height: clamp(1.1rem, 2.6vh, 1.65rem);
+    width: clamp(1.05rem, 2.3vh, 1.5rem);
+    height: clamp(1.05rem, 2.3vh, 1.5rem);
   }
 
   .opening-invocation {
-    font-size: clamp(1.1rem, min(2vw, 3.2vh), 1.75rem);
+    font-size: clamp(1rem, min(1.85vw, 2.8vh), 1.6rem);
   }
 
   .opening-divider {
-    margin: clamp(0.5rem, 1.8vh, 1.35rem) 0 clamp(0.35rem, 1.2vh, 0.9rem);
+    margin: clamp(0.55rem, 1.6vh, 1.2rem) 0 clamp(0.45rem, 1.3vh, 0.95rem);
   }
 
   .opening-name {
-    font-size: clamp(2.85rem, min(6.2vw, 9.5vh), 5.25rem);
-    line-height: 1.02;
+    font-size: clamp(2.6rem, min(5.4vw, 8.2vh), 4.75rem);
+    line-height: 1.06;
   }
 
   .opening-parentage {
-    margin-top: clamp(0.1rem, 0.45vh, 0.35rem);
-    font-size: clamp(0.78rem, min(1.25vw, 2vh), 1.1rem);
+    margin-top: clamp(0.2rem, 0.65vh, 0.5rem);
+    font-size: clamp(0.75rem, min(1.15vw, 1.85vh), 1.02rem);
   }
 
   .opening-ampersand {
-    margin: clamp(0.35rem, 1.4vh, 1rem) 0 clamp(0.25rem, 1.1vh, 0.75rem);
-    font-size: clamp(2rem, min(3.8vw, 6vh), 3.4rem);
+    margin: clamp(0.45rem, 1.35vh, 1.05rem) 0 clamp(0.35rem, 1.1vh, 0.85rem);
+    font-size: clamp(1.75rem, min(3.2vw, 4.9vh), 2.85rem);
   }
 
   .countdown-heading {
@@ -339,6 +348,11 @@
 
 .count-box {
   background-color: hsl(var(--primary) / 0.1);
+}
+
+.rsvp-phone {
+  font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 @keyframes scroll-cue {

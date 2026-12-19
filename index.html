@@ -39,7 +39,10 @@
 
   <div class="paper-grain fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
   <section class="opening-cover" id="opening-cover" aria-label="Tap to open the invitation">
-    <img src="assets/opening-royal-grace.webp" alt="Wedding invitation cover" />
+    <picture>
+      <source media="(orientation: landscape)" srcset="assets/opening_still_wide.png" />
+      <img src="assets/opening_still_narrow.webp" alt="Wedding invitation cover" />
+    </picture>
     <button id="open-invitation" type="button" aria-label="Open invitation"></button>
   </section>
 
@@ -301,8 +304,7 @@
                   <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                     <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Sangeet &amp;
                       Cocktail</p>
-                    <p class="text-sm text-muted-foreground mt-1 whitespace-pre-wrap break-words leading-relaxed">Veune:
-                      Rajmahal Lawn</p>
+                    <p class="text-sm text-muted-foreground mt-1 break-words leading-relaxed">Venue: Rajmahal Lawn</p>
                   </div>
                 </div>
               </div>
@@ -321,8 +323,7 @@
                   <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                     <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Welcome of
                       Baraat</p>
-                    <p class="text-sm text-muted-foreground mt-1 whitespace-pre-wrap break-words leading-relaxed">Venue
-                      : Shangri La Palace &amp; Lawn, The Grand Nirvana, Bareilly</p>
+                    <p class="text-sm text-muted-foreground mt-1 break-words leading-relaxed">Venue: Shangri La Palace &amp; Lawn, The Grand Nirvana, Bareilly</p>
                   </div>
                 </div>
                 <div class="flex gap-4 items-baseline"><span
@@ -330,16 +331,14 @@
                   <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                     <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Jaimal &amp;
                       Lunch</p>
-                    <p class="text-sm text-muted-foreground mt-1 whitespace-pre-wrap break-words leading-relaxed">Venue
-                      : Shangri La Palace &amp; Lawn, The Grand Nirvana, Bareilly</p>
+                    <p class="text-sm text-muted-foreground mt-1 break-words leading-relaxed">Venue: Shangri La Palace &amp; Lawn, The Grand Nirvana, Bareilly</p>
                   </div>
                 </div>
                 <div class="flex gap-4 items-baseline"><span
                     class="w-20 shrink-0 text-right text-sm font-semibold text-foreground tabular-nums">3:00 PM</span>
                   <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                     <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Phere</p>
-                    <p class="text-sm text-muted-foreground mt-1 whitespace-pre-wrap break-words leading-relaxed">Venue
-                      : Mandap Area, The Royal Courtyard, The Grand Nirvana, Bareilly</p>
+                    <p class="text-sm text-muted-foreground mt-1 break-words leading-relaxed">Venue: Mandap Area, The Royal Courtyard, The Grand Nirvana, Bareilly</p>
                   </div>
                 </div>
                 <div class="flex gap-4 items-baseline"><span
@@ -347,8 +346,7 @@
                   <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                     <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Wedding
                       Ceremonial Entertainment</p>
-                    <p class="text-sm text-muted-foreground mt-1 whitespace-pre-wrap break-words leading-relaxed">Venue
-                      : Mandap Area, The Royal Courtyard, The Grand Nirvana, Bareilly</p>
+                    <p class="text-sm text-muted-foreground mt-1 break-words leading-relaxed">Venue: Mandap Area, The Royal Courtyard, The Grand Nirvana, Bareilly</p>
                   </div>
                 </div>
               </div>
@@ -432,7 +430,7 @@
               <div class="w-16 h-px bg-primary/30"></div>
             </div>
             <p class="font-display text-base md:text-lg text-foreground leading-relaxed">TANEJAS
-              FAMILY:<br />9837807805, 9837087641<br />Adtek Print &amp; Media Pvt. Ltd.</p>
+              FAMILY:<br /><span class="rsvp-phone">9837807805, 9837087641</span><br />Adtek Print &amp; Media Pvt. Ltd.</p>
           </div>
         </section>
 
@@ -482,9 +480,9 @@
     const cover = document.getElementById("opening-cover");
     const invitation = document.getElementById("invitation");
     const video = document.getElementById("opening-video");
-    const desktopVideoQuery = window.matchMedia("(min-width: 768px)");
-    const mobileVideoSrc = "assets/royal-grace.mp4";
-    const desktopVideoSrc = "assets/gemini_generated_video_gwr_video_mvp.mp4";
+    const desktopVideoQuery = window.matchMedia("(orientation: landscape)");
+    const mobileVideoSrc = "assets/entrance_narrow_res_motion.mp4";
+    const desktopVideoSrc = "assets/entrance_wide_res_motion.mp4";
     const music = document.getElementById("invitation-music");
     const toggle = document.getElementById("music-toggle");
     const openingText = document.querySelectorAll(".opening-text");
