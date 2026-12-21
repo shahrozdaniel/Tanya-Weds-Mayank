@@ -363,6 +363,16 @@
   font-weight: 600;
 }
 
+.mobile-break {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-break {
+    display: inline;
+  }
+}
+
 .section-ornament {
   color: #6b7d55;
 }
