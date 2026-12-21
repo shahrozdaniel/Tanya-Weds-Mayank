@@ -359,6 +359,10 @@
   z-index: -1;
 }
 
+.welcome-message {
+  font-weight: 600;
+}
+
 .section-ornament {
   color: #6b7d55;
 }
