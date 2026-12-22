@@ -451,25 +451,10 @@
   display: none;
 }
 
-.program-timeline .timeline-date-day {
-  font-size: 1.02rem;
-}
-
-.program-timeline .timeline-date-num {
-  font-size: 1.30rem;
-}
-
 @media (max-width: 480px) {
-  .program-timeline .timeline-date {
-    letter-spacing: 0.08em;
-  }
-
-  .program-timeline .timeline-date-day {
-    font-size: 0.88rem;
-  }
-
-  .program-timeline .timeline-date-num {
-    font-size: 1.12rem;
+  .timeline-date-row {
+    margin-inline: -1rem;
+    gap: 0.5rem;
   }
 }
 
