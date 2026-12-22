@@ -867,7 +867,7 @@
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("keydown", (event) => {
       if (scrollStopKeys.has(event.key)) {
-        // handleUserScrollInteraction(event);
+        handleUserScrollInteraction(event);
       }
     });
   </script>
