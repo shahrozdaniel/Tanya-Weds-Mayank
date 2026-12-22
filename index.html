@@ -198,7 +198,7 @@
                 <div class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
                   style="background-color: rgb(249,247,241); background-image: radial-gradient(rgba(254,253,251,.9) 0%, rgba(239,234,220,.5) 70%, rgba(226,219,202,.6) 100%), radial-gradient(circle at 1px 1px, rgba(68,89,54,.1) 1px, transparent 1.5px), repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0, rgba(0,0,0,.04) 1px, transparent 1px, transparent 8px), repeating-linear-gradient(-45deg, rgba(0,0,0,.03) 0, rgba(0,0,0,.03) 1px, transparent 1px, transparent 10px); background-size: auto, 12px 12px, auto, auto;">
                   <p class="font-calligraphic text-xl italic font-bold"
-                    style="color: rgb(74,92,61); font-size: 1.5rem;">You're Invited!
+                    style="color: rgb(74,92,61); font-size: 1.5rem; line-height: 1.3;">14-15 Jan<br />2027
                   </p>
                 </div>
                 <div aria-hidden="true" class="absolute inset-0 pointer-events-none"
@@ -323,7 +323,11 @@
                 <div class="h-px flex-1 bg-primary/30"></div>
                 <p
                   class="font-display text-sm md:text-base font-semibold uppercase tracking-[0.15em] text-primary text-center">
-                  Thursday, Jan <span style="font-size: 1.30rem;">14, 2027</span></p>
+                  <span style="font-size: 1.02rem;">
+                    Thursday, Jan
+                  </span>
+                  <span style="font-size: 1.30rem;">14, 2027</span>
+                </p>
                 <div class="h-px flex-1 bg-primary/30"></div>
               </div>
               <div class="space-y-4">
@@ -345,7 +349,9 @@
                 <div class="h-px flex-1 bg-primary/30"></div>
                 <p
                   class="font-display text-sm md:text-base font-semibold uppercase tracking-[0.15em] text-primary text-center">
-                  Friday, Jan <span style="font-size: 1.30rem;">15, 2027</span></p>
+                  <span style="font-size: 1.02rem;">Friday, Jan </span>
+                  <span style="font-size: 1.30rem;">15, 2027</span>
+                </p>
                 <div class="h-px flex-1 bg-primary/30"></div>
               </div>
               <div class="space-y-4">
@@ -368,7 +374,8 @@
                     <div class="flex-1 min-w-0 border-l border-primary/30 pl-4">
                       <p class="text-primary font-display font-semibold text-lg leading-tight break-words">Phere</p>
                       <p class="text-sm text-muted-foreground mt-2 break-words leading-relaxed"
-                        style="font-weight: 500;"><span class="whitespace-nowrap">Venue: The Royal Courtyard,</span><br class="mobile-break" /> <span class="whitespace-nowrap">The Grand Nirvana</span>, Bareilly</p>
+                        style="font-weight: 500;"><span class="whitespace-nowrap">Venue: The Royal Courtyard,</span><br
+                          class="mobile-break" /> <span class="whitespace-nowrap">The Grand Nirvana</span>, Bareilly</p>
                     </div>
                   </div>
                 </div>
@@ -537,6 +544,9 @@
     let openingStarted = false;
     let openingTextRevealed = false;
     let openingFallbackTimer = null;
+    let musicManuallyPaused = false;
+    let musicStoppedAtBottom = false;
+    let wakeLockSentinel = null;
 
     function syncOpeningVideoSource() {
       const nextSrc = desktopVideoQuery.matches ? desktopVideoSrc : mobileVideoSrc;
@@ -619,8 +629,12 @@
 
     toggle.addEventListener("click", () => {
       if (music.paused) {
+        musicManuallyPaused = false;
+        musicStoppedAtBottom = false;
         playMusic();
       } else {
+        musicManuallyPaused = true;
+        musicStoppedAtBottom = false;
         music.pause();
         updateMusicControl(false);
       }
@@ -652,10 +666,12 @@
 
     const autoScrollSpeedPxPerSec = 50;
     const autoScrollStartDelayMs = 14000;
+    const autoScrollResumeDelayMs = 2000;
+    const bottomThresholdPx = 4;
     let autoScrollDelayTimer = null;
+    let autoScrollResumeTimer = null;
     let autoScrollFrameId = null;
     let autoScrollActive = false;
-    let autoScrollStopped = false;
     let autoScrollLastTime = null;
     let autoScrollPosition = 0;
 
@@ -671,6 +687,11 @@
       return Math.max(0, docHeight - window.innerHeight);
     }
 
+    function isAtBottom() {
+      const maxScrollY = getMaxScrollY();
+      return maxScrollY > 0 && getCurrentScrollY() >= maxScrollY - bottomThresholdPx;
+    }
+
     function setScrollY(y) {
       try {
         window.scrollTo({ top: y, left: 0, behavior: "instant" });
@@ -679,32 +700,114 @@
       }
     }
 
-    function stopAutoScroll() {
-      autoScrollStopped = true;
-      autoScrollActive = false;
+    async function requestWakeLock() {
+      if (!("wakeLock" in navigator) || wakeLockSentinel || document.hidden) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => {
+          wakeLockSentinel = null;
+        });
+      } catch (error) {
+        wakeLockSentinel = null;
+      }
+    }
+
+    function releaseWakeLock() {
+      if (!wakeLockSentinel) return;
+      const sentinel = wakeLockSentinel;
+      wakeLockSentinel = null;
+      sentinel.release().catch(() => { });
+    }
+
+    function stopMusicAtBottom() {
+      if (!music.paused) {
+        music.pause();
+        updateMusicControl(false);
+        musicStoppedAtBottom = true;
+      }
+    }
+
+    function resumeMusicIfScrolledUp() {
+      if (musicStoppedAtBottom && !musicManuallyPaused && !isAtBottom()) {
+        musicStoppedAtBottom = false;
+        playMusic();
+      }
+    }
+
+    function clearAutoScrollTimers() {
       if (autoScrollDelayTimer) {
         window.clearTimeout(autoScrollDelayTimer);
         autoScrollDelayTimer = null;
       }
+      if (autoScrollResumeTimer) {
+        window.clearTimeout(autoScrollResumeTimer);
+        autoScrollResumeTimer = null;
+      }
+    }
+
+    function stopAutoScroll() {
+      autoScrollActive = false;
+      clearAutoScrollTimers();
       if (autoScrollFrameId) {
         window.cancelAnimationFrame(autoScrollFrameId);
         autoScrollFrameId = null;
       }
       autoScrollLastTime = null;
+      releaseWakeLock();
+    }
+
+    function pauseAutoScroll() {
+      autoScrollActive = false;
+      if (autoScrollFrameId) {
+        window.cancelAnimationFrame(autoScrollFrameId);
+        autoScrollFrameId = null;
+      }
+      autoScrollLastTime = null;
+      releaseWakeLock();
+    }
+
+    function scheduleAutoScrollResume() {
+      if (!openingStarted || autoScrollDelayTimer || isAtBottom()) return;
+      if (autoScrollResumeTimer) {
+        window.clearTimeout(autoScrollResumeTimer);
+      }
+      autoScrollResumeTimer = window.setTimeout(() => {
+        autoScrollResumeTimer = null;
+        if (!isAtBottom()) {
+          startAutoScroll();
+        }
+      }, autoScrollResumeDelayMs);
     }
 
     function handleUserScrollInteraction(event) {
-      if (!autoScrollActive) return;
+      if (!openingStarted || autoScrollDelayTimer) return;
       if (event && event.target && event.target.closest && (
         event.target.closest("#music-toggle") || event.target.closest("#open-invitation")
       )) {
         return;
       }
-      stopAutoScroll();
+      pauseAutoScroll();
+      scheduleAutoScrollResume();
+    }
+
+    function handleScroll() {
+      if (!openingStarted) return;
+
+      if (isAtBottom()) {
+        stopAutoScroll();
+        stopMusicAtBottom();
+        return;
+      }
+
+      resumeMusicIfScrolledUp();
+
+      if (!autoScrollActive && !autoScrollDelayTimer) {
+        scheduleAutoScrollResume();
+      }
     }
 
     function autoScrollStep(now) {
-      if (!autoScrollActive || autoScrollStopped) return;
+      if (!autoScrollActive) return;
 
       if (document.hidden) {
         autoScrollLastTime = now;
@@ -725,6 +828,7 @@
       if (autoScrollPosition >= maxScrollY) {
         setScrollY(maxScrollY);
         stopAutoScroll();
+        stopMusicAtBottom();
         return;
       }
 
@@ -733,25 +837,34 @@
     }
 
     function startAutoScroll() {
-      if (autoScrollStopped || autoScrollActive) return;
+      if (autoScrollActive || isAtBottom()) return;
       autoScrollActive = true;
       autoScrollLastTime = null;
       autoScrollPosition = getCurrentScrollY();
+      requestWakeLock();
       autoScrollFrameId = window.requestAnimationFrame(autoScrollStep);
     }
 
     function scheduleAutoScroll() {
-      if (autoScrollStopped || autoScrollActive || autoScrollDelayTimer) return;
+      if (autoScrollActive || autoScrollDelayTimer) return;
       autoScrollDelayTimer = window.setTimeout(() => {
         autoScrollDelayTimer = null;
         startAutoScroll();
       }, autoScrollStartDelayMs);
     }
 
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && autoScrollActive) {
+        requestWakeLock();
+      }
+    });
+
     const scrollStopKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
     window.addEventListener("wheel", handleUserScrollInteraction, { passive: true });
     window.addEventListener("touchstart", handleUserScrollInteraction, { passive: true });
+    window.addEventListener("touchmove", handleUserScrollInteraction, { passive: true });
     window.addEventListener("pointerdown", handleUserScrollInteraction, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("keydown", (event) => {
       if (scrollStopKeys.has(event.key)) {
         handleUserScrollInteraction(event);
