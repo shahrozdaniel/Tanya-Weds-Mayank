@@ -178,6 +178,64 @@
   height: clamp(0.5rem, 1.9vw, 0.65rem);
 }
 
+.opening-blessing {
+  margin: 0;
+  font-family: "Lora", "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #3f5032;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.5);
+}
+
+.opening-copy>.opening-blessing {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.opening-blessing .blessing-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1), transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.opening-blessing .blessing-gap {
+  margin-top: 1.25em;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(1) {
+  transition-delay: 780ms;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(2) {
+  transition-delay: 1080ms;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(3) {
+  transition-delay: 1460ms;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(4) {
+  transition-delay: 1760ms;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(5) {
+  transition-delay: 2060ms;
+}
+
+.opening-copy.is-visible .opening-blessing .blessing-line:nth-child(6) {
+  transition-delay: 2360ms;
+}
+
 .opening-name {
   margin: 0;
   font-family: "Great Vibes", cursive;
@@ -259,7 +317,7 @@
 
   .opening-parentage {
     margin-top: clamp(0.15rem, 0.8vw, 0.4rem);
-    font-size: 2.0vh;
+    font-size: 17px;
     line-height: 1.25;
   }
 
@@ -267,6 +325,27 @@
     margin: clamp(0.9rem, 4.5vw, 1.5rem) 0 clamp(0.65rem, 3vw, 1.1rem);
     font-size: clamp(2.1rem, 10.5vw, 3.5rem);
     line-height: 0.8;
+  }
+
+  .celebrate-heading {
+    font-size: 2rem;
+  }
+
+  .program-timeline {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .program-timeline .flex.gap-4.items-baseline {
+    gap: 0.625rem;
+  }
+
+  .program-timeline .flex.gap-4.items-baseline > span {
+    width: 3.75rem;
+  }
+
+  .program-timeline .flex.gap-4.items-baseline > div {
+    padding-left: 0.75rem;
   }
 }
 
@@ -309,6 +388,11 @@
 
   .opening-divider {
     margin: clamp(0.55rem, 1.6vh, 1.2rem) 0 clamp(0.45rem, 1.3vh, 0.95rem);
+  }
+
+  .opening-blessing {
+    font-size: clamp(0.95rem, min(2vw, 2.5vh), 1.3rem);
+    line-height: 1.5;
   }
 
   .opening-name {
@@ -421,6 +505,16 @@
   }
 
   .opening-copy.is-visible>* {
+    opacity: 1;
+    transform: none;
+  }
+
+  .opening-blessing .blessing-line {
+    transform: none;
+    transition: opacity 600ms ease;
+  }
+
+  .opening-copy.is-visible .opening-blessing .blessing-line {
     opacity: 1;
     transform: none;
   }
