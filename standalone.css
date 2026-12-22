@@ -1,3 +1,109 @@
+.initial-loader {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(249, 247, 241);
+  background-image:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.72) 0%, rgba(249, 247, 241, 0.92) 58%, rgba(214, 197, 172, 0.42) 100%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 1;
+  transition: opacity 650ms ease, visibility 650ms ease;
+}
+
+.initial-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.initial-loader[hidden] {
+  display: none !important;
+}
+
+.initial-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.initial-loader__emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.initial-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(138, 122, 78, 0.24);
+  border-top-color: rgb(74, 92, 61);
+  border-right-color: rgba(138, 122, 78, 0.65);
+  animation: loader-spin 1.35s linear infinite;
+}
+
+.initial-loader__monogram {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: rgb(63, 80, 50);
+  letter-spacing: 0.02em;
+  animation: loader-pulse 1.8s ease-in-out infinite;
+}
+
+.initial-loader__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  color: rgba(138, 122, 78, 0.78);
+}
+
+.initial-loader__line {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background-color: rgba(63, 80, 50, 0.28);
+}
+
+.initial-loader__label {
+  margin: 0.75rem 0 0;
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(74, 92, 61);
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-pulse {
+
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
 .invitation-root[hidden] {
   display: none !important;
 }
@@ -502,6 +608,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .initial-loader {
+    transition: none;
+  }
+
+  .initial-loader__ring,
+  .initial-loader__monogram {
+    animation: none;
+  }
+
   .invitation-root {
     transition: none;
   }

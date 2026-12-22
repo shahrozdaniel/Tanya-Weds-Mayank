@@ -41,6 +41,25 @@
 </head>
 
 <body>
+  <div class="initial-loader" id="initial-loader" role="status" aria-live="polite" aria-label="Loading invitation">
+    <div class="initial-loader__inner">
+      <div class="initial-loader__emblem" aria-hidden="true">
+        <span class="initial-loader__ring"></span>
+        <span class="initial-loader__monogram">T &amp; M</span>
+      </div>
+      <div class="initial-loader__divider" aria-hidden="true">
+        <span class="initial-loader__line"></span>
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+          </path>
+        </svg>
+        <span class="initial-loader__line"></span>
+      </div>
+      <p class="initial-loader__label">Loading Invitation</p>
+    </div>
+  </div>
+
   <button
     class="music-control fixed top-3 right-3 z-[100] inline-flex h-10 w-10 items-center justify-center rounded-md border border-primary/50 bg-primary text-primary-foreground shadow-gold backdrop-blur-sm"
     id="music-toggle" type="button" aria-label="Unmute invitation music">
@@ -531,9 +550,54 @@
   </div>
 
   <script>
+    const initialLoader = document.getElementById("initial-loader");
     const cover = document.getElementById("opening-cover");
     const invitation = document.getElementById("invitation");
     const video = document.getElementById("opening-video");
+
+    (function setupInitialLoader() {
+      if (!initialLoader) return;
+
+      const startTime = Date.now();
+      const minDisplayMs = 500;
+      const maxWaitMs = 4500;
+      let loaderHidden = false;
+      let fallbackTimer = null;
+
+      function hideLoader() {
+        if (loaderHidden) return;
+        loaderHidden = true;
+        if (fallbackTimer) {
+          window.clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, minDisplayMs - elapsed);
+        window.setTimeout(() => {
+          initialLoader.classList.add("is-hidden");
+          window.setTimeout(() => {
+            initialLoader.hidden = true;
+          }, 700);
+        }, remaining);
+      }
+
+      const coverImg = cover ? cover.querySelector("img") : null;
+      const coverReady = !coverImg || coverImg.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+          coverImg.addEventListener("load", resolve, { once: true });
+          coverImg.addEventListener("error", resolve, { once: true });
+        });
+
+      const windowReady = document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+          window.addEventListener("load", resolve, { once: true });
+        });
+
+      Promise.all([coverReady, windowReady]).then(hideLoader);
+      fallbackTimer = window.setTimeout(hideLoader, maxWaitMs);
+    })();
     const desktopVideoQuery = window.matchMedia("(orientation: landscape)");
     const mobileVideoSrc = "assets/entrance_narrow_res_motion.mp4";
     const desktopVideoSrc = "assets/entrance_wide_res_motion.mp4";
