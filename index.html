@@ -322,11 +322,11 @@
               <div class="flex items-center gap-3 mb-4">
                 <div class="h-px flex-1 bg-primary/30"></div>
                 <p
-                  class="font-display text-sm md:text-base font-semibold uppercase tracking-[0.15em] text-primary text-center">
-                  <span style="font-size: 1.02rem;">
+                  class="timeline-date whitespace-nowrap font-display text-sm md:text-base font-semibold uppercase tracking-[0.15em] text-primary text-center">
+                  <span class="timeline-date-day">
                     Thursday, Jan
                   </span>
-                  <span style="font-size: 1.30rem;">14, 2027</span>
+                  <span class="timeline-date-num">14, 2027</span>
                 </p>
                 <div class="h-px flex-1 bg-primary/30"></div>
               </div>
@@ -867,7 +867,7 @@
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("keydown", (event) => {
       if (scrollStopKeys.has(event.key)) {
-        handleUserScrollInteraction(event);
+        // handleUserScrollInteraction(event);
       }
     });
   </script>
